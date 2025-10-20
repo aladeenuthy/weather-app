@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="{% static 'weather/bootstrap.min.css'%}">
+	<link rel="stylesheet" href="{% static 'weather/weather.css'%}">
+	<title>weather app</title>
+</head>
+<body>
+	<header>
+		<div id="header-content">
+			<h3 class="font-weight-bold">WeAtHeR ApP</h3>
+		</div>
+	</header>
+	<main>
+		<div id="main-container">
+			<form action="" method="POST">
+			    {% csrf_token %}
+				<input type="text" name="city" id="" placeholder="City Name" class="form-control mb-1">
+				<button type="submit" class="btn  btn-sm "> Search </button>
+			</form>
+			<div id="box-container">
+			{% if error_message %}
+			<div class="alert alert-danger mt-5">
+				{{error_message}}
+			</div>
+			{% endif %}
+		  {% if city_weather %}
+                <div class="box mt-4">
+                    <div class="mt-2 mr-3">
+                        <img src="http://openweathermap.org/img/w/{{city_weather.icon}}.png" alt="" height="50" width="50">
+                    </div>
+                    <div>
+                        <h4 class="mb-0 font-weight-bold">{{city_weather.city}}</h4>
+                        <p class="mb-0">{{city_weather.temperature}}°C</p>
+                        <p class="mt-0">{{city_weather.description}}</p>
+                    </div>
+                </div>
+		  {% endif %}
+            </div>
+		</div>
+	</main>
+	<footer>
+		<h6 class="mt-4">I thought and thought of what to write here but nothing came up so....</h6>
+	</footer>
+</body>
+</html>
